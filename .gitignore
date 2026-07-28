@@ -1,0 +1,9 @@
+# Local env / secrets
+.env
+*.local
+
+# ngrok
+ngrok.log
+
+# OS noise
+.DS_Store

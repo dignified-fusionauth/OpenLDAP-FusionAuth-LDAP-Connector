@@ -1,0 +1,18 @@
+# Seed data for the example.org directory.
+# Load with:
+#   docker cp seed.ldif openldap:/tmp/seed.ldif
+#   docker exec openldap ldapadd -x -H ldap://localhost \
+#     -D "cn=admin,dc=example,dc=org" -w 'ChangeMe123!' -f /tmp/seed.ldif
+
+dn: ou=users,dc=example,dc=org
+objectClass: organizationalUnit
+ou: users
+
+dn: uid=jdoe,ou=users,dc=example,dc=org
+objectClass: inetOrgPerson
+cn: John Doe
+sn: Doe
+givenName: John
+uid: jdoe
+mail: jdoe@example.org
+userPassword: password123

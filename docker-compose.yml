@@ -1,0 +1,39 @@
+services:
+  openldap:
+    image: osixia/openldap:1.5.0
+    container_name: openldap
+    # hostname + domainname are required so the image's `hostname -f`
+    # lookup succeeds during first-time init (otherwise it crashes with
+    # "hostname: Temporary failure in name resolution").
+    hostname: ldap.example.org
+    domainname: example.org
+    ports:
+      - "389:389"   # LDAP
+      - "636:636"   # LDAPS
+    environment:
+      LDAP_ORGANISATION: "Example Inc"
+      LDAP_DOMAIN: "example.org"
+      # Change this before any real use.
+      LDAP_ADMIN_PASSWORD: "ChangeMe123!"
+    volumes:
+      - ldap_data:/var/lib/ldap
+      - ldap_config:/etc/ldap/slapd.d
+
+  phpldapadmin:
+    image: osixia/phpldapadmin:0.9.0
+    container_name: phpldapadmin
+    ports:
+      - "8081:80"   # web UI -> http://localhost:8081
+    environment:
+      # Point the UI at the openldap service and disable TLS to the backend
+      # (the self-signed cert's CN won't match the "openldap" hostname).
+      PHPLDAPADMIN_LDAP_HOSTS: "#PYTHON2BASH:[{'openldap': [{'server': [{'tls': False}]}]}]"
+      # Serve the UI over plain HTTP so http://localhost:8081 loads without a
+      # redirect to https/443.
+      PHPLDAPADMIN_HTTPS: "false"
+    depends_on:
+      - openldap
+
+volumes:
+  ldap_data:
+  ldap_config:
