@@ -19,10 +19,14 @@ It covers two scenarios:
 
 | File | Purpose |
 |------|---------|
-| `docker-compose.yml` | OpenLDAP + phpLDAPadmin services |
+| `docker-compose-sample.yml` | Template for the OpenLDAP + phpLDAPadmin services — copy to `docker-compose.yml` |
 | `seed.ldif` | An `ou=users` container and one test user (`jdoe`) |
 | `reconcile-lambda.js` | FusionAuth reconcile lambda mapping LDAP attrs -> user |
 | `.gitignore` | Ignore local secrets / OS noise |
+
+> `docker-compose-sample.yml` is the version-controlled template. Your working
+> `docker-compose.yml` holds your own credentials and is **gitignored** — it
+> stays on your machine and is never committed.
 
 ---
 
@@ -35,6 +39,16 @@ It covers two scenarios:
 ---
 
 ## 1. Start the LDAP server
+
+First create your local compose file from the template and edit its credentials
+(`LDAP_ADMIN_PASSWORD`, `LDAP_DOMAIN`, etc.):
+
+```bash
+cp docker-compose-sample.yml docker-compose.yml
+```
+
+`docker-compose.yml` is gitignored, so your credentials stay local. `docker
+compose` picks it up automatically:
 
 ```bash
 docker compose up -d
@@ -252,7 +266,7 @@ docker exec openldap ldapmodify -Y EXTERNAL -H ldapi:/// -f /tmp/chpw.ldif
 Then update the connector's **System account password** to match.
 
 For a throwaway dev setup it's simpler to just set a new `LDAP_ADMIN_PASSWORD`
-in `docker-compose.yml` and re-init with `docker compose down -v && docker compose up -d`.
+in your local `docker-compose.yml` and re-init with `docker compose down -v && docker compose up -d`.
 
 ---
 

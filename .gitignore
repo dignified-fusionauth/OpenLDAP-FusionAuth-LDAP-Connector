@@ -2,6 +2,9 @@
 .env
 *.local
 
+# Local compose file with real credentials (copy from docker-compose-sample.yml)
+docker-compose.yml
+
 # ngrok
 ngrok.log
 
